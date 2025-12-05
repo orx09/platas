@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roccoflower - Inicio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fff6eb 0%, #ffefd5 50%, #fff9f4 100%);
+      color: #4A3B00;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Patrón de fondo decorativo */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212,175,55,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: bgMove 60s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes bgMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(40px, 40px); }
+    }
+
+    /* Header elegante */
+    header {
+      background: linear-gradient(135deg, #d6b24a 0%, #c9a438 50%, #b98f2f 100%);
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 20px rgba(212,175,55,0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    header img {
+      height: 50px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    header h2 {
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Contenedor principal */
+    .container {
+      text-align: center;
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero section */
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,250,245,0.9) 100%);
+      border-radius: 20px;
+      padding: 50px 40px;
+      box-shadow: 
+        0 20px 60px rgba(0,0,0,0.1),
+        0 0 0 1px rgba(212,175,55,0.1);
+      margin-bottom: 40px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      color: #D4AF37;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(212,175,55,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    h1::before {
+      content: "🌸";
+      font-size: 3rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #5b3f2a;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin: 40px 0;
+      animation: fadeInUp 1s ease-out 0.3s backwards;
+    }
+
+    .feature-card {
+      background: linear-gradient(135deg, #fff 0%, #fffaf8 100%);
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      border: 2px solid rgba(212,175,55,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(212,175,55,0.2);
+      border-color: rgba(212,175,55,0.3);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      display: inline-block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .feature-card:nth-child(2) .feature-icon {
+      animation-delay: 0.2s;
+    }
+
+    .feature-card:nth-child(3) .feature-icon {
+      animation-delay: 0.4s;
+    }
+
+    .feature-card h3 {
+      color: #5a3b00;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .feature-card p {
+      color: #7a5a3f;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Botones mejorados */
+    .button-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #d6b24a 0%, #c9a438 100%);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(183,127,31,0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+    }
+
+    button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(183,127,31,0.4);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d6b24a 0%, #b98f2f 100%);
+      font-size: 1.2rem;
+      padding: 18px 40px;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+      color: #b77f1f;
+      border: 2px solid rgba(212,175,55,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Banner de cookies moderno */
+    .cookies-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, #4a3b00 0%, #2f2600 100%);
+      color: white;
+      padding: 20px 30px;
+      font-size: 0.95rem;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+      z-index: 1000;
+      animation: slideUp 0.5s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .cookies-banner.hidden {
+      animation: slideDown 0.5s ease-out forwards;
+    }
+
+    @keyframes slideDown {
+      to {
+        transform: translateY(100%);
+      }
+    }
+
+    .cookies-banner button {
+      background: linear-gradient(135deg, #d6b24a 0%, #b98f2f 100%);
+      padding: 10px 25px;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .hero {
+        padding: 35px 25px;
+      }
+
+      .container {
+        padding: 40px 15px;
+      }
+
+      .button-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .cookies-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="Imagenes/logo.jpeg" alt="Logo Roccoflower">
+  <h2>🌸 Roccoflower</h2>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>Bienvenido a Roccoflower</h1>
+    <p>
+      <strong>Roccoflower</strong> es una innovadora aplicación de reconocimiento de plantas 
+      impulsada por inteligencia artificial. Identifica flores y plantas al instante, 
+      ayudándote a crear entornos sustentables y beneficiosos para el planeta. 🌍
+    </p>
+
+    <div class="button-group">
+      <button class="btn-primary" onclick="window.location.href='index.html'">
+        <span>🔍 Ir al Escáner</span>
+      </button>
+      <button class="btn-secondary" onclick="window.location.href='costos.html'">
+        <span>💎 Ver Planes</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>IA Avanzada</h3>
+      <p>Utilizamos MobileNet y ml5.js para reconocimiento en tiempo real con alta precisión.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📸</div>
+      <h3>Escaneo Rápido</h3>
+      <p>Identifica plantas y flores en segundos con solo apuntar tu cámara.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🌱</div>
+      <h3>Sostenibilidad</h3>
+      <p>Aprende sobre plantas y contribuye a crear entornos más verdes y saludables.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cookies-banner" id="banner">
+  <span>🍪 Este sitio utiliza cookies para mejorar tu experiencia. Aplican términos y condiciones.</span>
+  <button onclick="aceptarCookies()">
+    <span>✓ Aceptar</span>
+  </button>
+</div>
+
+<script>
+  function aceptarCookies() {
+    const banner = document.getElementById("banner");
+    banner.classList.add("hidden");
+    
+    // Guardar preferencia
+    localStorage.setItem('cookiesAceptadas', 'true');
+    
+    setTimeout(() => {
+      banner.style.display = "none";
+    }, 500);
+  }
+
+  // Verificar si ya aceptó cookies
+  window.addEventListener('load', () => {
+    if (localStorage.getItem('cookiesAceptadas') === 'true') {
+      document.getElementById('banner').style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>

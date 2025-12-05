@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roccoflower – AI Plant Scanner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Particles Background -->
+  <div class="particles"></div>
+  
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <span class="logo-icon">🌸</span>
+        </div>
+        <h1 class="brand-name">Roccoflower</h1>
+        <p class="brand-tagline">AI Plant Recognition</p>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">📸</span>
+          <span>Escáner</span>
+        </a>
+        <a href="home.html" class="nav-item">
+          <span class="nav-icon">🏠</span>
+          <span>Inicio</span>
+        </a>
+        <a href="costos.html" class="nav-item">
+          <span class="nav-icon">💎</span>
+          <span>Premium</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stat-box">
+          <span class="stat-icon">✨</span>
+          <div>
+            <div class="stat-value" id="scanCount">0</div>
+            <div class="stat-label">Escaneos hoy</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header Bar -->
+      <header class="top-bar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <span class="search-text">Escanea cualquier planta o flor...</span>
+        </div>
+        <button id="switchBtn" class="icon-btn" disabled title="Cambiar cámara">
+          <span>🔄</span>
+        </button>
+      </header>
+
+      <!-- Camera Section -->
+      <section class="camera-section">
+        <div class="camera-container">
+          <div class="video-wrapper">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="overlay"></canvas>
+            
+            <!-- Loading State -->
+            <div id="loadingOverlay" class="loading-state">
+              <div class="loading-spinner"></div>
+              <p class="loading-text">Cargando modelo de IA...</p>
+            </div>
+
+            <!-- Scan Animation -->
+            <div class="scan-line"></div>
+          </div>
+
+          <!-- Camera Controls -->
+          <div class="camera-controls">
+            <button id="startBtn" class="control-btn start-btn">
+              <span class="btn-icon">▶️</span>
+              <span>Iniciar Cámara</span>
+            </button>
+            <button id="scanBtn" class="control-btn scan-btn" disabled>
+              <span class="btn-icon">📷</span>
+              <span>Escanear</span>
+            </button>
+            <button id="autoBtn" class="control-btn auto-btn" disabled>
+              <span class="btn-icon">🔁</span>
+              <span>Auto: OFF</span>
+            </button>
+            <button id="stopBtn" class="control-btn stop-btn" disabled>
+              <span class="btn-icon">⏹️</span>
+              <span>Detener</span>
+            </button>
+          </div>
+
+          <!-- Status Bar -->
+          <div id="status" class="status-bar">
+            <span class="status-dot"></span>
+            <span id="statusText">Sistema listo para escanear</span>
+          </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel">
+          <div class="panel-header">
+            <h2>Resultado</h2>
+            <span class="result-badge">AI Powered</span>
+          </div>
+
+          <!-- Result Image -->
+          <div class="result-image-container">
+            <img id="resultImage" alt="Captura" class="result-img" />
+            <div class="image-placeholder">
+              <div class="placeholder-icon">📸</div>
+              <p>Imagen aparecerá aquí</p>
+            </div>
+          </div>
+
+          <!-- Result Info -->
+          <div class="result-info">
+            <div class="info-card">
+              <label class="info-label">🌺 Nombre de la Planta</label>
+              <div id="resultLabel" class="info-value">—</div>
+            </div>
+
+            <div class="info-card">
+              <label class="info-label">📊 Precisión del Análisis</label>
+              <div id="resultConfidence" class="info-value confidence-value">—</div>
+              <div class="progress-bar">
+                <div id="confidenceFill" class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button id="saveBtn" class="action-btn save-btn" disabled>
+              <span>💾</span>
+              <span>Guardar</span>
+            </button>
+            <button id="searchBtn" class="action-btn search-btn" disabled>
+              <span>🔎</span>
+              <span>Buscar más</span>
+            </button>
+          </div>
+
+          <!-- Quick Tips -->
+          <div class="tips-section">
+            <h4 class="tips-title">💡 Consejos Rápidos</h4>
+            <ul class="tips-list">
+              <li>Buena iluminación natural</li>
+              <li>Enfoca la flor completa</li>
+              <li>Mantén la cámara estable</li>
+              <li>Acércate lo suficiente</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
